@@ -1,0 +1,6 @@
+{
+  "name": "Tulunadu Devasthana & Daivasthana Directory",
+  "description": "Comprehensive digital directory, interactive map atlas, and festival calendar of temples, Daivasthanas, Nagabanas, Jain Basadis, and sacred heritage sites across Mangalore and Dakshina Kannada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
