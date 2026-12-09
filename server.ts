@@ -19,8 +19,8 @@ import { requireAdmin, requireAuth, type AuthRequest } from './src/middleware/au
 import { discoverOsmNearby, discoverOsmPlaces, TALUK_BBOXES } from './src/server/overpass.ts';
 import { computeEventStatus, DAKSHINA_KANNADA_TALUKS, EVENT_CATEGORIES } from './src/types/directory.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __filename = typeof import.meta?.url === 'string' ? fileURLToPath(import.meta.url) : '';
+const __dirname = __filename ? path.dirname(__filename) : process.cwd();
 
 const ALLOWED_IMAGE_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_IMAGE_BASE64_BYTES = 4 * 1024 * 1024; // 4 MB decoded
