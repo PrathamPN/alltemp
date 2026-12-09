@@ -133,7 +133,7 @@ const reviewSubmissionSchema = z.object({
   adminNotes: z.string().trim().max(1000).optional().nullable(),
 });
 
-async function startServer() {
+export async function createApp() {
   const app = express();
   const PORT = Number(process.env.PORT || 3000);
 
@@ -1937,6 +1937,13 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = await createApp();
+  const PORT = Number(process.env.PORT) || 3000;
+
   // =========================================================================
   // VITE DEV MIDDLEWARE / PRODUCTION STATIC ASSETS
   // =========================================================================
@@ -1960,4 +1967,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  startServer();
+}
